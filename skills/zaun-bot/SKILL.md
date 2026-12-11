@@ -1,6 +1,6 @@
 ---
 name: zaun-bot
-description: Build, test, run and publish Zaun bots, the sandboxed WebAssembly bots that run inside a community's own zaun-host. They are written in Rust (the zaun-bot crate) or TypeScript (@zaun/bot) and built, packed and signed with the zbot CLI. Use this skill to create or change a Zaun bot or its zaun-bot.toml manifest: slash commands, options, autocomplete, buttons, selects, modals, embeds, events, storage, timers, HTTP or voice. Also use it to test a bot with the SDK's fake host, zbot dev or a local zaun-host, and to sign a bot and submit it to a Zaun bot registry.
+description: "Build, test, run and publish Zaun bots, the sandboxed WebAssembly bots that run inside a community's own zaun-host. They are written in Rust (the zaun-bot crate) or TypeScript (@zaun/bot) and built, packed and signed with the zbot CLI. Use this skill to create or change a Zaun bot or its zaun-bot.toml manifest: slash commands, options, autocomplete, buttons, selects, modals, embeds, events, storage, timers, HTTP or voice. Also use it to test a bot with the SDK's fake host, zbot dev or a local zaun-host, and to sign a bot and submit it to a Zaun bot registry."
 license: MIT OR Apache-2.0
 metadata:
   sdk-version: "0.8.0"
