@@ -132,7 +132,8 @@ scripts/dev-session.sh --dir . -- '/poll "Lunch?"' ':click 1' '/weather Lima'
 ```
 
 Or pipe into `zbot dev --no-watch` yourself, but wait for the "is running" line before you
-type. Lines sent earlier are lost. A TypeScript bot takes about 20 seconds to start. Bot log
+type. Lines sent earlier are lost. Its slash commands register a moment later (the
+`· commands: /…` line). A TypeScript bot takes about 20 seconds to start. Bot log
 lines show as `info │ …`, and crashes show in red with `✗`.
 
 `--json` passes the raw protocol through: one JSON request per line on stdin, for example

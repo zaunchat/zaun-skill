@@ -41,7 +41,7 @@ affected.
 The guides in `docs/` are versioned with the code. Read them at the tag you build against:
 
 ```
-https://raw.githubusercontent.com/zaunchat/zaun-bot/v0.8.0/docs/<page>.md
+https://raw.githubusercontent.com/zaunchat/zaun-bot/v0.9.1/docs/<page>.md
 ```
 
 To find the version in use, look at the `zaun-bot` line in `Cargo.toml` or `Cargo.lock`,
@@ -58,6 +58,7 @@ not released yet.
 | Embeds, mentions | `embeds.md`, `mentions.md` |
 | Storage, timers, HTTP, `local_network` | `storage-timers-http.md` |
 | Router, guards, cooldowns, `Store`, `Scheduler`, `Seen`, durations, custom ids | `sdk-helpers.md` |
+| Who a member is (bot or person, name, roles) without a host call (0.9+) | `members.md` |
 | Members, roles, channels, bans, AutoMod, search, audit log | `community-data.md`, `moderation.md` |
 | DMs, presence, voice and music, holding posts for review | `direct-messages.md`, `presence.md`, `voice-and-music.md`, `review.md` |
 | Limits (sizes, counts, rates, CPU and memory) | `limits.md` |

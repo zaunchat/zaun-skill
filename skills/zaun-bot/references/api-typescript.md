@@ -1,6 +1,6 @@
 # TypeScript API cheatsheet (@zaun/bot 0.8)
 
-Every snippet here typechecked against `@zaun/bot` 0.8.0, built with `zbot build`, and ran in
+Every snippet here typechecked against `@zaun/bot` 0.8.0 and 0.9.1, built with `zbot build`, and ran in
 `zbot dev`. First read the npm note in `setup.md`. The API reference is at
 https://zaunchat.github.io/docs/reference/js/zaun-bot/readme.md, and `docs/objects.md` in
 zaun-bot maps every object and event.

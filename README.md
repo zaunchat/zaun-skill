@@ -19,7 +19,7 @@ With the skill installed, an agent:
 - packs, signs and submits it to a Zaun bot registry, without putting the publisher key at
   risk.
 
-Checked against zaun-bot 0.8.0, zaun-host 0.11.0 and zreg 0.1.4.
+Checked against zaun-bot 0.8.0 and 0.9.1 (zbot 0.8.0 and 0.9.0), zaun-host 0.11.0 and zreg 0.1.4.
 
 ## What's inside
 

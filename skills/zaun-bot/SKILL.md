@@ -3,7 +3,7 @@ name: zaun-bot
 description: "Build, test, run and publish Zaun bots, the sandboxed WebAssembly bots that run inside a community's own zaun-host. They are written in Rust (the zaun-bot crate) or TypeScript (@zaun/bot) and built, packed and signed with the zbot CLI. Use this skill to create or change a Zaun bot or its zaun-bot.toml manifest: slash commands, options, autocomplete, buttons, selects, modals, embeds, events, storage, timers, HTTP or voice. Also use it to test a bot with the SDK's fake host, zbot dev or a local zaun-host, and to sign a bot and submit it to a Zaun bot registry."
 license: MIT OR Apache-2.0
 metadata:
-  sdk-version: "0.8.0"
+  sdk-version: "0.9.1"
   zaun-host-version: "0.11.0"
 ---
 
@@ -15,10 +15,11 @@ only the permissions and capabilities the owner granted. You write it with an SD
 with `zbot build`, and pack it into a signed `.zbot` package. The host's operator or the
 community's owner installs it after reading a plain-words review of what it asks for.
 
-This skill was checked against **zaun-bot 0.8.0** (Rust crate, `@zaun/bot` and `zbot`) and
-**zaun-host 0.11.0**. It also covers the 0.9 member cache (`msg.author().is_bot()`,
-`ctx.members()`). Things change fast. Before you trust any API name below, check the version
-in use and look it up (see "Look it up, don't guess").
+This skill was checked against **zaun-bot 0.8.0 and 0.9.1** (the Rust crate, `@zaun/bot`,
+and `zbot` 0.8.0 and 0.9.0) and **zaun-host 0.11.0**. 0.9 adds a member cache
+(`msg.author().is_bot()`, `ctx.members()`); the rest of the API is the same. Things change
+fast. Before you trust any API name below, check the version in use and look it up (see
+"Look it up, don't guess").
 
 ## When to use this skill
 
@@ -38,9 +39,9 @@ rules"). **Fetch the docs before you write an API you have not seen in this proj
 |---|---|
 | Index of every docs page, as Markdown links | https://zaunchat.github.io/docs/llms.txt |
 | Any docs page as Markdown | add `.md` to its path, e.g. `https://zaunchat.github.io/docs/guide/bots/events.md` |
-| Rust API (rustdoc as Markdown, 0.8.0) | https://zaunchat.github.io/docs/reference/rust/zaun-bot.md and the per-item pages listed in `llms.txt` |
-| TypeScript API (0.8.0) | https://zaunchat.github.io/docs/reference/js/zaun-bot/readme.md and `…/classes/<name>.md` |
-| SDK guides at the exact version | `https://raw.githubusercontent.com/zaunchat/zaun-bot/v0.8.0/docs/<page>.md` (`objects.md`, `events.md`, `manifest.md`, `sdk-helpers.md`, …) |
+| Rust API (rustdoc as Markdown; its title names the version) | https://zaunchat.github.io/docs/reference/rust/zaun-bot.md and the per-item pages listed in `llms.txt` |
+| TypeScript API (generated; may trail a fresh release by a day) | https://zaunchat.github.io/docs/reference/js/zaun-bot/readme.md and `…/classes/<name>.md` |
+| SDK guides at the exact version | `https://raw.githubusercontent.com/zaunchat/zaun-bot/v0.9.1/docs/<page>.md` (`objects.md`, `events.md`, `manifest.md`, `sdk-helpers.md`, …) |
 | What changed between versions | https://raw.githubusercontent.com/zaunchat/zaun-bot/main/CHANGELOG.md |
 | The contract (WIT) | `wit/` in https://github.com/zaunchat/zaun-bot |
 
@@ -196,9 +197,9 @@ These are the things agents most often get wrong.
     domain you own. `com.example.*` and other example domains are refused by every registry.
     `chat.zaun` and `org.zaun` are reserved.
 15. **Rust needs rustc 1.95 or newer and the `wasm32-wasip2` target.** The TypeScript SDK
-    `@zaun/bot` is not on npm (as of 0.8.0). See [references/setup.md](references/setup.md)
+    `@zaun/bot` is not on npm (as of 0.9.1). See [references/setup.md](references/setup.md)
     for how to build it from a checkout. A TypeScript component is about 24 MB; a Rust one is
-    75 to 450 KB.
+    75 to 550 KB.
 
 ## Done means
 

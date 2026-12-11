@@ -1,6 +1,6 @@
 # Rust API cheatsheet (zaun-bot 0.8)
 
-Every snippet here compiled against `zaun-bot` v0.8.0 and ran in `zbot dev`. For anything
+Every snippet here compiled against `zaun-bot` v0.8.0 and v0.9.1 and ran in `zbot dev`. For anything
 not shown, read `docs/objects.md` (the Rust and TypeScript map side by side) or the rustdoc at
 https://zaunchat.github.io/docs/reference/rust/zaun-bot.md. If a name is in neither, it does
 not exist.

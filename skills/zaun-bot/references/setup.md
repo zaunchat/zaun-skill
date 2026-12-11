@@ -4,7 +4,7 @@
 
 | Tool | Needed for | Get it |
 |---|---|---|
-| `zbot` | every bot: new, build, check, pack, dev, release | release binary from https://github.com/zaunchat/zaun-bot/releases (check the `.sha256`), or `cargo install --git https://github.com/zaunchat/zaun-bot --tag v0.8.0 zbot` |
+| `zbot` | every bot: new, build, check, pack, dev, release | release binary from https://github.com/zaunchat/zaun-bot/releases (check the `.sha256`), or `cargo install --git https://github.com/zaunchat/zaun-bot --tag v0.9.1 zbot` |
 | Rust **1.95 or newer** and the `wasm32-wasip2` target | Rust bots | `rustup toolchain install stable && rustup target add wasm32-wasip2` |
 | Node.js 22+ and npm | TypeScript bots | your package manager |
 | `zaun-host` (Linux x86_64 or aarch64) | `zbot dev`, and local testing | release binary from https://github.com/zaunchat/zaun-community/releases (check the `.sha256`), or Docker `ghcr.io/zaunchat/zaun-host` |
@@ -15,7 +15,7 @@
 downloads `zbot`, `zaun-host` and `zreg`, checks their SHA-256 and installs them to
 `~/.local/bin` (or `--dir`). On a machine you don't own, ask before you install anything.
 
-**Version pitfall:** `zaun-bot` 0.8.0 needs rustc 1.95. An older default toolchain fails with
+**Version pitfall:** `zaun-bot` 0.8 and 0.9 need rustc 1.95. An older default toolchain fails with
 "rustc 1.9x is not supported by the following package: zaun-bot@0.8.0 requires rustc 1.95". Fix
 it with `rustup update stable`, or add a `rust-toolchain.toml`:
 
@@ -29,9 +29,9 @@ targets = ["wasm32-wasip2"]
 
 | | Rust (`zaun-bot` crate) | TypeScript (`@zaun/bot`) |
 |---|---|---|
-| Component size | about 75 to 450 KB | about 24 MB (the JavaScript engine is inside) |
+| Component size | about 75 to 550 KB | about 24 MB (the JavaScript engine is inside) |
 | Start in `zbot dev` | about a second | about 20 seconds |
-| Package source | git tag (not on crates.io) | **not on npm yet** (0.8.0): build it from a checkout, below |
+| Package source | git tag (not on crates.io) | **not on npm yet** (as of 0.9.1): build it from a checkout, below |
 | Registry CI (`build-bot.yml`) | works | cannot `npm install` the SDK until it is on npm |
 | API shape | `EventHandler` trait, `Create*` builders, `?` on every call | `Client`, `*Builder`s, promises that have already settled |
 
@@ -55,13 +55,13 @@ This writes:
 Then:
 
 - **Pin the SDK.** The scaffold depends on the git default branch. Pin the release you read
-  the docs for, as the official bots do:
+  the docs for, as the official bots do. Use the latest release (`gh release list -R
+  zaunchat/zaun-bot`), but never 0.9.0:
   ```toml
-  zaun-bot = { git = "https://github.com/zaunchat/zaun-bot", tag = "v0.8.0" }
+  zaun-bot = { git = "https://github.com/zaunchat/zaun-bot", tag = "v0.9.1" }
   # features = ["json"] for typed values in kv::Store (save/load) and the AutoMod event
   ```
-  Commit `Cargo.lock`. For 0.9 (the member cache), pin `v0.9.1` or newer: 0.9.0 breaks the
-  bot's native `cargo test`.
+  Commit `Cargo.lock`. 0.9.0 breaks the bot's native `cargo test` (fixed in 0.9.1).
 - If you use `kv::Store::save`/`load`, add `features = ["json"]` and `serde` with `derive`.
 - Unit tests in `src/` run with `cargo test` as they are. Add `"rlib"` to `crate-type`
   (`["cdylib", "rlib"]`) only if you want integration tests in `tests/` or a second crate
@@ -77,14 +77,14 @@ too, to find that file.
 zbot new weather --lang ts --app-id io.github.<login>.weather && cd weather
 ```
 
-This writes `package.json` (depends on `@zaun/bot` 0.8.0, with esbuild, jco and
+This writes `package.json` (depends on `@zaun/bot` at zbot's version, with esbuild, jco and
 componentize-js as dev dependencies), `tsconfig.json`, `src/index.ts` and `zaun-bot.toml`.
 `npm install` fails while `@zaun/bot` is not on npm. To build the SDK from a checkout instead:
 
 ```sh
-git clone --depth 1 --branch v0.8.0 https://github.com/zaunchat/zaun-bot ../zaun-bot
-(cd ../zaun-bot && npm ci && cd sdk/js && npm pack)      # writes zaun-bot-0.8.0.tgz
-npm install ../zaun-bot/sdk/js/zaun-bot-0.8.0.tgz          # package.json: "file:…tgz"
+git clone --depth 1 --branch v0.9.1 https://github.com/zaunchat/zaun-bot ../zaun-bot
+(cd ../zaun-bot && npm ci && cd sdk/js && npm pack)      # writes zaun-bot-0.9.1.tgz
+npm install ../zaun-bot/sdk/js/zaun-bot-0.9.1.tgz          # package.json: "file:…tgz"
 npm install
 zbot build                                                  # → target/bot.wasm
 npx tsc --noEmit                                            # typecheck
