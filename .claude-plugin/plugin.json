@@ -1,0 +1,12 @@
+{
+  "name": "zaun-bot",
+  "description": "Build, test, run and publish Zaun bots: sandboxed WebAssembly bots in Rust or TypeScript, with zbot, zaun-host and Zaun bot registries.",
+  "author": {
+    "name": "Zaun",
+    "url": "https://github.com/zaunchat"
+  },
+  "homepage": "https://github.com/zaunchat/zaun-skill",
+  "repository": "https://github.com/zaunchat/zaun-skill",
+  "license": "MIT OR Apache-2.0",
+  "keywords": ["zaun", "bots", "webassembly", "zbot", "zaun-host"]
+}

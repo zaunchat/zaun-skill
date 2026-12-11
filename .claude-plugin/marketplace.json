@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "zaun",
+  "owner": {
+    "name": "Zaun",
+    "url": "https://github.com/zaunchat"
+  },
+  "metadata": {
+    "description": "Agent skills for building on Zaun."
+  },
+  "plugins": [
+    {
+      "name": "zaun-bot",
+      "source": "./",
+      "description": "Build, test, run and publish Zaun bots: sandboxed WebAssembly bots in Rust or TypeScript, with zbot, zaun-host and Zaun bot registries.",
+      "category": "development",
+      "tags": ["zaun", "bots", "webassembly", "rust", "typescript"]
+    }
+  ]
+}
